@@ -45,7 +45,7 @@ CA: [CA]
 
 This is the only one. It's on the site too.
 
-Bild: launch-videon (eller grafik/out/launch.png).
+Bild: launch-videon grafik/out/launch-video.mp4 (17,6 s, 1920×1080, utan ljud), eller grafik/out/launch.png.
 
 ## Efter launch
 ### 1. Första timmarna – CA och kärnan (149)
