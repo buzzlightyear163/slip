@@ -1,6 +1,9 @@
 // The slip as a picture: the card that shows up in X, Telegram and Discord. Drawn from the same shapes and
 // the same positions as the card on the site (assets/art.js + assets/slip.css), so the two look the same.
 const fs = require("fs"), path = require("path");
+// resvg's loader asks Node for a full system report to tell glibc from musl. On Vercel that report looks up the
+// network and takes 10+ seconds on a cold start, so X gave up before the card was drawn. Leaving the network out makes it instant.
+try { if (process.report) process.report.excludeNetwork = true; } catch (e) {}
 const opentype = require("opentype.js");
 const Art = require("../../assets/art.js");
 
