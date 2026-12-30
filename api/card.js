@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
     d = { state: "ok", num: fmtNum(ui), sym, name: (info && info.name) || (sol ? "Solana" : st.mint.slice(0, 4) + "…" + st.mint.slice(-4)), usd: price != null ? "~" + fmtUsd(parseFloat(ui) * price) : "", iconData: left() > 900 ? await iconData(info && info.icon, Math.min(2500, left() - 400)) : null };
   }
   mark("data");
-  const out = card.png(d); mark("draw");
+  const out = card.png(d, mark); mark("draw");
   res.setHeader("server-timing", tm.join(", "));
   res.setHeader("content-type", "image/png");
   res.setHeader("cache-control", d.state === "claimed" ? "public, s-maxage=30, stale-while-revalidate=120" : "public, s-maxage=120, stale-while-revalidate=600");

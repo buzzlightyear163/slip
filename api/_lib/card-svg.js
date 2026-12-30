@@ -73,9 +73,13 @@ function baseHref() {
   if (base === undefined) { try { base = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "card-base.png")).toString("base64"); } catch (e) { base = null; } }
   return base;
 }
-function png(d) {
-  const { Resvg } = require("@resvg/resvg-js");
-  const b = baseHref();
-  return new Resvg(b ? ogSvg(d, "dyn", b) : ogSvg(d), { fitTo: { mode: "width", value: 1200 }, font: { fontFiles: fontFiles(), loadSystemFonts: false, defaultFontFamily: "Inter" } }).render().asPng();
+function png(d, lap = () => {}) {
+  const { Resvg } = require("@resvg/resvg-js"); lap("lib");
+  const b = baseHref(); lap("base");
+  const svg = b ? ogSvg(d, "dyn", b) : ogSvg(d); lap("svg");
+  const r = new Resvg(svg, { fitTo: { mode: "width", value: 1200 }, font: { fontFiles: fontFiles(), loadSystemFonts: false, defaultFontFamily: "Inter" } }); lap("fonts");
+  const img = r.render(); lap("render");
+  const out = img.asPng(); lap("png");
+  return out;
 }
 module.exports = { cardGroup, ogSvg, png, clean, width, fontFiles, baseHref };
