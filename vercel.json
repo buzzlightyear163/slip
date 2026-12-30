@@ -7,7 +7,7 @@
   "functions": {
     "api/home.js": { "includeFiles": "home.html" },
     "api/claim.js": { "includeFiles": "claim.html" },
-    "api/card.js": { "includeFiles": "{og.png,assets/art.js,api/_lib/fonts/*.ttf}", "maxDuration": 20, "memory": 1024 },
+    "api/card.js": { "includeFiles": "{og.png,assets/art.js,api/_lib/fonts/*.ttf}", "maxDuration": 20 },
     "api/rpc.js": { "maxDuration": 20 }
   },
   "headers": [

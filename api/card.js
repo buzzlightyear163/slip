@@ -5,10 +5,10 @@ const { slipState, toUi, fmtNum, fmtUsd, isAddr } = require("./_lib/state");
 const { tokenInfo } = require("./_lib/token");
 const card = require("./_lib/card-svg");
 
-async function iconData(url) {
+async function iconData(url, ms = 2500) {
   if (!url || !/^https:\/\//.test(url)) return null;
   try {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 3500);
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
     const r = await fetch(url, { signal: c.signal }); clearTimeout(t);
     if (!r.ok) return null;
     const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 2_000_000) return null;
@@ -21,19 +21,21 @@ const brand = () => fs.readFileSync(path.join(__dirname, "..", "og.png"));
 module.exports = async (req, res) => {
   const a = String((req.query && req.query.a) || "");
   if (!isAddr(a)) { res.statusCode = 400; return res.end("bad address"); }
+  // X and Telegram give up after a few seconds, so every step has a short time limit
+  const t0 = Date.now(), left = () => 7500 - (Date.now() - t0);
   let st;
-  try { st = await slipState(a); }
+  try { st = await slipState(a, 3000); }
   catch (e) { // Solana did not answer: show the plain brand card for now, and don't let anyone cache it
     res.setHeader("content-type", "image/png"); res.setHeader("cache-control", "public, s-maxage=5"); return res.end(brand());
   }
   let d;
   if (st.kind === "empty") d = { state: "claimed" };
   else {
-    const info = await tokenInfo(st.mint);
+    const info = await tokenInfo(st.mint, Math.max(800, Math.min(2500, left() - 2500)));
     const ui = toUi(st.amount, st.decimals), sol = st.kind === "sol";
     const sym = (info && info.symbol) || (sol ? "SOL" : st.mint.slice(0, 4).toUpperCase());
     const price = info && info.price != null ? info.price : null;
-    d = { state: "ok", num: fmtNum(ui), sym, name: (info && info.name) || (sol ? "Solana" : st.mint.slice(0, 4) + "…" + st.mint.slice(-4)), usd: price != null ? "~" + fmtUsd(parseFloat(ui) * price) : "", iconData: await iconData(info && info.icon) };
+    d = { state: "ok", num: fmtNum(ui), sym, name: (info && info.name) || (sol ? "Solana" : st.mint.slice(0, 4) + "…" + st.mint.slice(-4)), usd: price != null ? "~" + fmtUsd(parseFloat(ui) * price) : "", iconData: left() > 900 ? await iconData(info && info.icon, Math.min(2500, left() - 400)) : null };
   }
   const out = card.png(d);
   res.setHeader("content-type", "image/png");

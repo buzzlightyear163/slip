@@ -3,11 +3,11 @@ const { call } = require("./rpc");
 const TOKEN = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", TOKEN22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 const SOL = "So11111111111111111111111111111111111111112", MIN_SOL_SLIP = 895880n, TX_FEE = 5000n;
 
-async function slipState(address) {
+async function slipState(address, ms = 7000) {
   const [bal, a, b] = await Promise.all([
-    call("getBalance", [address, { commitment: "confirmed" }]),
-    call("getTokenAccountsByOwner", [address, { programId: TOKEN }, { encoding: "jsonParsed", commitment: "confirmed" }]),
-    call("getTokenAccountsByOwner", [address, { programId: TOKEN22 }, { encoding: "jsonParsed", commitment: "confirmed" }])
+    call("getBalance", [address, { commitment: "confirmed" }], ms),
+    call("getTokenAccountsByOwner", [address, { programId: TOKEN }, { encoding: "jsonParsed", commitment: "confirmed" }], ms),
+    call("getTokenAccountsByOwner", [address, { programId: TOKEN22 }, { encoding: "jsonParsed", commitment: "confirmed" }], ms)
   ]);
   const lamports = BigInt(bal.value ?? bal);
   const tokens = [...a.value, ...b.value].map(x => { const i = x.account.data.parsed.info; return { mint: i.mint, amount: BigInt(i.tokenAmount.amount), decimals: i.tokenAmount.decimals }; }).filter(t => t.amount > 0n).sort((p, q) => (p.amount < q.amount ? 1 : -1));

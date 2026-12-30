@@ -15,9 +15,9 @@ module.exports = async (req, res) => {
   let title = "A slip for you", desc = "Open the link to put it in your wallet. Whoever has the link has the coins.";
   if (isAddr(a) && BOT.test(String(req.headers["user-agent"] || ""))) {
     try {
-      const st = await slipState(a);
+      const st = await slipState(a, 2500);
       if (st.kind === "empty") title = "This slip has been claimed";
-      else { const info = await tokenInfo(st.mint); title = `${fmtNum(toUi(st.amount, st.decimals))} ${(info && info.symbol) || (st.kind === "sol" ? "SOL" : st.mint.slice(0, 4))} on a slip`; }
+      else { const info = await tokenInfo(st.mint, 2000); title = `${fmtNum(toUi(st.amount, st.decimals))} ${(info && info.symbol) || (st.kind === "sol" ? "SOL" : st.mint.slice(0, 4))} on a slip`; }
     } catch (e) { /* keep the generic text */ }
   }
   const img = `${origin}/api/card?a=${encodeURIComponent(a)}`;
