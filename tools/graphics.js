@@ -1,4 +1,4 @@
-// SLIP graphics (run from the repo folder: node tools/graphics.js), drawn in code from the same shapes as the site: profile picture (3 options), X banner (3000x1200),
+// SLIP graphics (run from the repo folder: node tools/graphics.js), drawn in code from the same shapes as the site: profile picture (the slip card), X banner (3000x1200),
 // launch image, link-card for the home page, favicon. Run: node tools/graphics.js
 const fs = require("fs"), path = require("path");
 const { Resvg } = require("@resvg/resvg-js");
@@ -26,13 +26,21 @@ ${rg(idp + "g4", W, H, W * .6, H * .5, st(0, "#220CBC", .8) + st(.76, "#220CBC",
 
 /* ---------- profile picture: only the mark, centred ---------- */
 const mark = (cx, cy, w, fill) => { const h = w * .8; return `<svg x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" viewBox="0 0 60 48">${Art.markInner().replace(/currentColor/g, fill)}</svg>`; };
-const pfpA = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">${world(1000, 1000, "a")}
-<defs><filter id="ps" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>
-<g transform="translate(0 26)" opacity=".42" filter="url(#ps)">${mark(500, 500, 660, "#0A0460")}</g>
-${mark(500, 500, 660, "#fff")}</svg>`;
-const pfpB = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><defs>${rg("b1", 500, 380, 640, 640, st(0, "#3A28D8") + st(.7, "#1E1388") + st(1, "#150C66"))}</defs><rect width="1000" height="1000" fill="url(#b1)"/>${mark(500, 500, 660, "#fff")}</svg>`;
-const pfpC = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><defs>${rg("c1", 500, 1000, 700, 600, st(0, "#E9E4FF") + st(1, "#fff"))}</defs><rect width="1000" height="1000" fill="url(#c1)"/>${mark(500, 500, 660, DEEP)}</svg>`;
-render(pfpA, 1000, "pfp.png"); render(pfpB, 1000, "pfp-b.png"); render(pfpC, 1000, "pfp-c.png");
+/* the profile picture Liam picked: the slip card from the site, straight, on the violet world (pfp-kort-A) */
+const solPng = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 152 152"><defs><linearGradient id="sg" x1="40" y1="112" x2="112" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9945FF"/><stop offset=".55" stop-color="#5C9BEB"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><rect width="152" height="152" fill="#101018"/><g fill="url(#sg)"><path d="M50 46h62l-10 11H40z"/><path d="M40 71h62l10 11H50z"/><path d="M50 96h62l-10 11H40z"/></g></svg>`).render().asPng();
+const pfpCard = { state: "ok", num: "2.50", sym: "SOL", name: "Solana", usd: "", iconData: "data:image/png;base64," + Buffer.from(solPng).toString("base64") };
+const pfp = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">${world(1000, 1000, "a")}
+<defs>${rg("dk", 500, 560, 620, 560, st(0, "#0A0466", .05) + st(1, "#0A0466", .55))}
+<filter id="sh1" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2200" height="2000"><feGaussianBlur stdDeviation="42"/></filter>
+<filter id="sh2" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2200" height="2000"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="gl" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2200" height="2000"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<rect width="1000" height="1000" fill="url(#dk)"/>
+<g transform="translate(500 488) scale(.74) translate(-500 -340)">
+<rect x="-30" y="-30" width="1060" height="740" rx="90" fill="#B9A6FF" fill-opacity=".32" filter="url(#gl)"/>
+<rect x="40" y="120" width="920" height="620" rx="60" fill="#03012E" fill-opacity=".85" filter="url(#sh1)"/>
+<rect x="10" y="26" width="980" height="664" rx="64" fill="#06024A" fill-opacity=".35" filter="url(#sh2)"/>
+${card.cardGroup(pfpCard, "p1")}</g></svg>`;
+render(pfp, 1000, "pfp.png");
 
 /* ---------- a card placed anywhere (scale s, rotation r around its centre) with the site's glow ---------- */
 let uid = 0;
