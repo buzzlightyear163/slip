@@ -24,7 +24,8 @@ module.exports = async (req, res) => {
   // X and Telegram give up after a few seconds, so every step has a short time limit
   const t0 = Date.now(), left = () => 7500 - (Date.now() - t0);
   let st;
-  try { st = await slipState(a, 3000); }
+  const tm = []; const mark = n => tm.push(`${n};dur=${Date.now() - t0}`);
+  try { st = await slipState(a, 3000); mark("chain"); }
   catch (e) { // Solana did not answer: show the plain brand card for now, and don't let anyone cache it
     res.setHeader("content-type", "image/png"); res.setHeader("cache-control", "public, s-maxage=5"); return res.end(brand());
   }
@@ -37,7 +38,9 @@ module.exports = async (req, res) => {
     const price = info && info.price != null ? info.price : null;
     d = { state: "ok", num: fmtNum(ui), sym, name: (info && info.name) || (sol ? "Solana" : st.mint.slice(0, 4) + "…" + st.mint.slice(-4)), usd: price != null ? "~" + fmtUsd(parseFloat(ui) * price) : "", iconData: left() > 900 ? await iconData(info && info.icon, Math.min(2500, left() - 400)) : null };
   }
-  const out = card.png(d);
+  mark("data");
+  const out = card.png(d); mark("draw");
+  res.setHeader("server-timing", tm.join(", "));
   res.setHeader("content-type", "image/png");
   res.setHeader("cache-control", d.state === "claimed" ? "public, s-maxage=30, stale-while-revalidate=120" : "public, s-maxage=120, stale-while-revalidate=600");
   res.end(out);
