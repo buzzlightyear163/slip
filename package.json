@@ -1,0 +1,12 @@
+{
+  "name": "slip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slip anyone a bag. Send any Solana coin in a link.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^1.3.4",
+    "sharp": "^0.33.5"
+  }
+}

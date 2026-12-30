@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slip · Slip anyone a bag.</title>
+<meta name="description" content="Send any Solana coin in a link. No wallet address needed. Whoever opens the link gets the coin, in their wallet or in a new one made on the spot.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slip · Slip anyone a bag.">
+<meta property="og:description" content="Send any Solana coin in a link. No wallet address needed.">
+<meta property="og:url" content="{{ORIGIN}}/"><meta property="og:image" content="{{ORIGIN}}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slip · Slip anyone a bag.">
+<meta name="twitter:description" content="Send any Solana coin in a link. No wallet address needed.">
+<meta name="twitter:image" content="{{ORIGIN}}/og.png">
+<link rel="icon" href="/fav.png"><link rel="apple-touch-icon" href="/fav.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/slip.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="/" aria-label="Slip"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(-5.28 -8.15)" fill="currentColor"/><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(5.28 8.15)" fill="currentColor"/></svg>slip</a>
+    <div class="navr">
+      <button class="how" type="button" id="mine-b" hidden>Your slips</button>
+      <a class="how" href="#how"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="10.6"/><path d="M9.9 10.3a3.2 3.2 0 1 1 4.6 2.9c-.9.5-1.5 1.1-1.5 2.1"/><circle cx="13" cy="18.6" r=".5" fill="currentColor"/></svg>How it works</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="head">
+      <h1>Slip anyone<br>a bag.</h1>
+      <p class="sub">Send any Solana coin in a link. No wallet address needed.</p>
+    </div>
+
+    <div class="cardcol"><div id="hero-card"></div></div>
+
+    <div class="boxcol" id="box">
+      <div class="fw">
+        <div class="field" id="field">
+          <button class="picker" type="button" data-slip="picker" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose coin"></button>
+          <span class="vr"></span>
+          <div class="amtcol"><input class="amt" data-slip="amount" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Amount"><span class="usd" data-slip="usd"></span></div>
+        </div>
+        <div data-slip="panel"><div class="p-search"><input data-slip="search" type="text" autocomplete="off" spellcheck="false" placeholder="Search a coin or paste an address" aria-label="Search a coin"></div><div class="p-list" data-slip="list" role="listbox"></div></div>
+      </div>
+      <button class="cta" type="button" data-slip="cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Preview link</button>
+      <p class="cta-note" id="hero-err" hidden></p>
+      <p class="fine"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 10v5.2"/><circle cx="11" cy="6.9" r=".6" fill="currentColor"/></svg><span><b>Whoever has the link has the coins.</b><small id="feeline">Send it like cash. + 0.005 SOL for network fees.</small></span></p>
+    </div>
+  </main>
+
+  <section class="sec" id="how">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps.<br>No address.</h2>
+    <p class="lead">You put a coin in a link. They open it. It lands in their wallet, or in a new one made on the spot.</p>
+    <div class="steps">
+      <article class="step">
+        <div class="vis"><div class="mini"><span class="ico" style="background:linear-gradient(135deg,#7A5CFF,#3E7BFF)"><i>BO</i></span><div><b>12,000,000 BONK</b><br><small>~$24.74</small></div></div></div>
+        <p class="n">1</p><h3>Pick a coin and an amount</h3>
+        <p>Any coin on Solana. Your wallet funds the slip once. That is the only time you sign.</p>
+      </article>
+      <article class="step">
+        <div class="vis"><div class="mini url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>slip.fun/<span>7Xq9Zf…kP2</span></div></div>
+        <p class="n">2</p><h3>Send the link</h3>
+        <p>Paste it in Telegram, X, Discord or a DM. The preview shows the coin and the amount.</p>
+      </article>
+      <article class="step">
+        <div class="vis"><div class="mini ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>In your wallet</b><br><small>a few seconds</small></div></div></div>
+        <p class="n">3</p><h3>They open it</h3>
+        <p>They connect a wallet or make a new one in one tap. The coin lands in a few seconds.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="uses">
+    <div class="uses">
+      <div>
+        <p class="eyebrow">Why traders use it</p>
+        <h2>Give. Pay.<br>Bring a friend.</h2>
+        <p class="lead">No address to ask for. No wrong chain. No copy-paste mistakes.</p>
+      </div>
+      <div class="use-list">
+        <article class="use"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2.5 0-4.5-1-4.5-3S9 3 10.5 4.5 12 9 12 9zm0 0c2.5 0 4.5-1 4.5-3S15 3 13.5 4.5 12 9 12 9z"/></svg></span><div><h3>Give away a bag</h3><p>Drop a bag to a friend, a mod or a whole chat. Whoever opens the link first gets it.</p></div></article>
+        <article class="use"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span><div><h3>Pay someone</h3><p>Settle a bet, tip a dev or pay a freelancer without asking for an address. Send the link, they open it, done.</p></div></article>
+        <article class="use"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 9v6M9 12h6"/></svg></span><div><h3>Bring a friend into the chat</h3><p>A friend without a wallet opens the link and gets one, with the coin already inside.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="safety">
+    <div class="safe">
+      <div>
+        <p class="eyebrow">Read this once</p>
+        <h2 class="bal">Whoever has the link has the coins.</h2>
+        <p class="lead">A slip works like cash in an envelope. Whoever holds the envelope can open it.</p>
+        <div class="keyline" aria-label="Example link"><span class="a">slip.fun/7Xq9ZfmN4…kP2</span><span class="h">#</span><span class="k">5Kj8vT…key</span></div>
+        <p class="keycap">Everything before the # is public. Everything after it is the key, and it never leaves your browser.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>The key lives in the link.</b><p>It sits after the <code>#</code> sign. Your browser keeps that part to itself. It is never sent to our servers, to Solana nodes or to anyone else.</p></div>
+        <div class="fact"><b>We can't see it, recover it or stop it.</b><p>SLIP never holds your coins and has no account for you. If a link is lost, the coins in it are lost.</p></div>
+        <div class="fact"><b>Send it only to the person it is for.</b><p>Don't post a link in a public chat unless you want the first person who opens it to get the coins.</p></div>
+        <div class="fact"><b>Changed your mind? Open it yourself.</b><p>Until someone else opens it, you can open your own link and take the coins back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <p class="eyebrow">Questions</p>
+    <h2>Good to know.</h2>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><p>Only network fees. A coin slip carries 0.005 SOL for them: it opens the receiver's coin account, and what is left goes to them. A SOL slip only needs the tiny fee of one transaction.</p></details>
+      <details><summary>Which coins work?</summary><p>Any coin on Solana that your wallet holds, including Token-2022 coins. Search by name or paste the address.</p></details>
+      <details><summary>What if they don't have a wallet?</summary><p>The link page makes a new wallet in their browser. They save its key, and the coins land there. Later they can import that key into Phantom, Solflare or Backpack.</p></details>
+      <details><summary>Do you hold my coins?</summary><p>No. SLIP has no custody and no database of slips. The coins sit in a fresh Solana wallet that only the link can open.</p></details>
+      <details><summary>What if I lose the link?</summary><p>Then the coins are stuck: only the link opens the slip, and we can't recover it. Slips made in this browser are saved under Your slips, until you clear your browser data.</p></details>
+      <details><summary>Can I take a slip back?</summary><p>Yes, as long as nobody has opened it. Open your own link and send the coins to your wallet.</p></details>
+      <details><summary>Has SLIP been audited?</summary><p>Not yet. It is new software that moves real coins, so start with a small amount and check that it arrives before you send more.</p></details>
+      <details><summary>What is $SLIP?</summary><p>The token of the project. The contract address is posted here and on X at launch. You don't need it to use SLIP.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" id="token">
+    <div class="token">
+      <div>
+        <p class="eyebrow">The token</p>
+        <h2><span>$</span>SLIP</h2>
+        <p class="lead">The contract address is posted here and on X at launch.</p>
+      </div>
+      <div>
+        <div class="carow"><span class="ca" id="ca">CA posted here and on X at launch</span><button class="btn" type="button" id="ca-copy" hidden>Copy</button></div>
+        <div class="tokrow"><a class="btn pri off" id="buy" href="#token">Buy $SLIP</a><a class="btn" id="xlink" href="#" hidden>Follow on X</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div><a class="logo" href="/" aria-label="Slip"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(-5.28 -8.15)" fill="currentColor"/><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(5.28 8.15)" fill="currentColor"/></svg>slip</a><p>Slip anyone a bag. Send any Solana coin in a link.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#safety">Safety</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="#token">$SLIP</a></li><li id="xli" hidden><a id="xfoot" href="#">X</a></li></ul></div>
+    </div>
+    <p class="risk">SLIP is a tool, not financial advice. Transactions on Solana can't be reversed. Whoever has a slip link controls the coins in it. SLIP has not been audited. Memecoins are risky.</p>
+  </footer>
+</div>
+
+<!-- the preview sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" data-state="preview" aria-hidden="true">
+  <div class="sh-top"><h3 id="sh-title">Preview link</h3><button class="x" type="button" id="sh-x" aria-label="Close"></button></div>
+  <div class="sh-body">
+
+    <div data-st="preview">
+      <p class="cap">This is what they see in the chat</p>
+      <div class="chat"><div class="bubble"><div id="bub-card"></div><div class="meta"><small id="bub-dom"></small><b id="bub-title"></b><span>Open the link to put it in your wallet.</span></div></div></div>
+      <dl class="sum">
+        <div><dt>You send</dt><dd id="sum-send"></dd></div>
+        <div><dt>Network fee</dt><dd id="sum-fee"></dd></div>
+        <div id="sum-from" hidden><dt>From</dt><dd id="sum-from-v"></dd></div>
+      </dl>
+      <div class="sh-act">
+        <div class="wl" id="wl"></div>
+        <button class="cta" type="button" id="sh-go"></button>
+      </div>
+      <p class="sh-err" id="sh-err" hidden></p>
+      <p class="sh-warn"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 10v5.2"/><circle cx="11" cy="6.9" r=".6" fill="currentColor"/></svg><span><b>Whoever has the link has the coins.</b> You get the link after you fund the slip.</span></p>
+    </div>
+
+    <div data-st="done">
+      <div class="done-h"><span class="tk" id="tk"></span><h4>Your slip is ready</h4></div>
+      <p class="msg" style="margin-top:8px">Send this link to the person it is for. They open it, and the coins land in their wallet.</p>
+      <div class="linkbox" id="d-link"></div>
+      <div class="two"><button class="cta sm" type="button" id="d-copy">Copy link</button><button class="cta sm ghost" type="button" id="d-share" hidden>Share</button></div>
+      <p class="sh-warn"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 10v5.2"/><circle cx="11" cy="6.9" r=".6" fill="currentColor"/></svg><span><b>Whoever has this link has the coins.</b> Send it only to the person it is for, and not in a public chat.</span></p>
+      <p class="sh-warn"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 11h13M12 6l5 5-5 5"/></svg><span>Changed your mind? Open the link yourself and take the coins back. It is also kept under <b>Your slips</b> in this browser.</span></p>
+      <div class="sh-act"><button class="btn" type="button" id="d-new">Make another slip</button></div>
+    </div>
+
+    <div data-st="list">
+      <p class="msg" style="margin:0 0 14px">Slips made in this browser. If you clear your browser data, this list is gone, so keep the links you send.</p>
+      <div class="sl-list" id="sl-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/snapshot.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/art.js"></script>
+<script src="/assets/card.js"></script>
+<script src="/assets/wallet.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/home.js"></script>
+</body>
+</html>
