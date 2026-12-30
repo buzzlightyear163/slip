@@ -51,16 +51,47 @@ const placed = (d, cx, cy, s, rot) => { const id = "k" + (++uid), tf = `translat
 const glowDefs = `<filter id="glow1" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1800" height="1500"><feGaussianBlur stdDeviation="46"/></filter><filter id="glow2" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1800" height="1500"><feGaussianBlur stdDeviation="22"/></filter>`;
 const T = (x, y, size, weight, fill, text, ls = 0, extra = "") => `<text x="${x}" y="${y}" font-family="Inter" font-weight="${weight}" font-size="${size}" letter-spacing="${ls}" fill="${fill}" ${extra}>${text}</text>`;
 
-/* ---------- X banner 3000 x 1200: no mark. The bottom-left stays empty because X puts the profile picture there ---------- */
-const bw = 3000, bh = 1200;
-const banner = `<svg xmlns="http://www.w3.org/2000/svg" width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}"><defs>${glowDefs}${rg("bw1", 2400, 420, 1500, 900, st(0, "#E4DCFF") + st(1, "#fff"))}</defs>
-<rect width="${bw}" height="${bh}" fill="#fff"/><rect width="${bw}" height="${bh}" fill="url(#bw1)"/>
-${placed({ state: "ok", num: "2.50", sym: "SOL", name: "Solana", usd: "", bare: true }, 1715, 462, .62, -4)}
-${placed({ state: "ok", num: "9M", sym: "BONK", name: "Bonk", usd: "", bare: true }, 2185, 650, .76, 3)}
-${placed({ state: "ok", num: "500", sym: "USDC", name: "USD Coin", usd: "", bare: true }, 2648, 780, .64, -3)}
-${T(200, 300, 205, 800, INK, "Slip anyone", -9)}${T(200, 505, 205, 800, INK, "a bag.", -9)}
-${T(208, 640, 66, 500, "#5E5E6E", "Send any Solana coin in a link.", -1.2)}
-</svg>`;
+/* ---------- X banner 3000 x 1200 (Liam's pick: the chat). No card and no mark, because the pfp is the card.
+   The bottom-left stays empty because X puts the profile picture there ---------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const W = (t, size, w, ls = 0) => card.width(t, size, w, ls / size);
+const TB = (x, y, size, w, fill, t, ls = 0, ex = "") => `<text x="${x}" y="${y}" font-family="Inter" font-weight="${w}" font-size="${size}" letter-spacing="${ls}" fill="${fill}" ${ex}>${esc(t)}</text>`;
+// rounded rect with its own radius per corner: tl tr br bl
+const rr = (x, y, w, h, [a, b, c, d]) => `M${x + a} ${y}H${x + w - b}Q${x + w} ${y} ${x + w} ${y + b}V${y + h - c}Q${x + w} ${y + h} ${x + w - c} ${y + h}H${x + d}Q${x} ${y + h} ${x} ${y + h - d}V${y + a}Q${x} ${y} ${x + a} ${y}Z`;
+const INKB = "#0B0820";
+const fx = `<filter id="sd" filterUnits="userSpaceOnUse" x="-500" y="-500" width="4000" height="2200"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="sd2" filterUnits="userSpaceOnUse" x="-500" y="-500" width="4000" height="2200"><feGaussianBlur stdDeviation="8"/></filter>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>`;
+const shadow = (d, op = .45, dy = 22) => `<path d="${d}" transform="translate(0 ${dy})" fill="#05013A" fill-opacity="${op}" filter="url(#sd)"/>`;
+
+const headB = () => `${TB(210, 330, 200, 800, "#fff", "Slip anyone", -9)}${TB(210, 545, 200, 800, "#fff", "a bag.", -9)}
+${TB(216, 668, 54, 500, "#fff", "Send any Solana coin in a link. No wallet address needed.", -.8, 'fill-opacity=".78"')}`;
+function chat() {
+  let g = "";
+  const L = 1730, R = 2810, fs_ = 50;
+  const inB = (y, text, name) => { const w = W(text, fs_, 500, -.6) + 88, h = 118, d = rr(L, y, w, h, [44, 44, 44, 12]);
+    return (name ? TB(L + 8, y - 22, 34, 600, "#fff", name, -.3, 'fill-opacity=".62"') : "") + shadow(d, .28, 14) + `<path d="${d}" fill="url(#gl)" stroke="#fff" stroke-opacity=".34" stroke-width="2"/>` + TB(L + 44, y + 75, fs_, 500, "#fff", text, -.6); };
+  g += inB(214, "Can you send me some BONK?", "Kai");
+  g += inB(350, "I don't even have a wallet yet");
+  // your slip link
+  const ow = 980, oh = 218, ox = R - ow, oy = 512, od = rr(ox, oy, ow, oh, [50, 50, 12, 50]);
+  g += shadow(od, .5, 24) + `<path d="${od}" fill="#fff"/>`;
+  g += `<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A4BFF"/><stop offset="1" stop-color="#2A12B8"/></linearGradient></defs>`;
+  g += `<rect x="${ox + 34}" y="${oy + 34}" width="150" height="150" rx="36" fill="url(#tile)"/><svg x="${ox + 67}" y="${oy + 67}" width="84" height="84" viewBox="0 0 24 24">${Art.linkInner().replace(/currentColor/g, "#fff")}</svg>`;
+  g += TB(ox + 220, oy + 96, 54, 700, INKB, "A slip for you", -1.4);
+  g += TB(ox + 220, oy + 154, 40, 500, "#5E5E6E", "12,000,000 BONK · Open to claim", -.5);
+  g += TB(R - 8, oy + oh + 44, 32, 500, "#fff", "You", -.3, 'text-anchor="end" fill-opacity=".62"');
+  // it landed
+  const tt = "12,000,000 BONK claimed into a new wallet", tw = W(tt, 40, 600, -.4) + 140, tx = R - tw, ty = 808;
+  g += shadow(rr(tx, ty, tw, 92, [46, 46, 46, 46]), .3, 12) + `<rect x="${tx}" y="${ty}" width="${tw}" height="92" rx="46" fill="#E8F7F0"/><circle cx="${tx + 56}" cy="${ty + 46}" r="22" fill="#0E8A5F"/><path d="M${tx + 45} ${ty + 47}l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` + TB(tx + 96, ty + 60, 40, 600, "#0E8A5F", tt, -.4);
+  g += inB(940, "Wait, that's it? No address?");
+  return g;
+}
+
+const banner = `<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="1200" viewBox="0 0 3000 1200">${world(3000, 1200, "w")}
+<defs>${fx}${rg("vg", 2300, 560, 1300, 900, st(0, "#0A0466", 0) + st(1, "#0A0466", .45))}</defs><rect width="3000" height="1200" fill="url(#vg)"/>
+<defs>${rg("lift", 2270, 590, 900, 560, st(0, "#C4B2FF", .38) + st(1, "#C4B2FF", 0))}</defs><rect width="3000" height="1200" fill="url(#lift)"/>
+${headB()}${chat()}</svg>`;
 render(banner, 3000, "banner.png");
 
 /* ---------- launch image 1600 x 900: says Live ---------- */
