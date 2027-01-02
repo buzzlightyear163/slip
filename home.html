@@ -20,6 +20,8 @@
 </head>
 <body>
 
+<div class="hero">
+<div class="hero-bg" aria-hidden="true"></div>
 <div class="wrap">
   <header class="nav">
     <a class="logo" href="/" aria-label="Slip"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(-5.28 -8.15)" fill="currentColor"/><path d="M-13.3 -7.3H13.3Q16.5 -7.3 16.5 -4.1V-3.1A3.1 3.1 0 0 0 16.5 3.1V4.1Q16.5 7.3 13.3 7.3H-13.3Q-16.5 7.3 -16.5 4.1V3.1A3.1 3.1 0 0 0 -16.5 -3.1V-4.1Q-16.5 -7.3 -13.3 -7.3Z" transform="translate(30 24) rotate(-26) translate(5.28 8.15)" fill="currentColor"/></svg>slip</a>
@@ -29,13 +31,19 @@
     </div>
   </header>
 
+
   <main class="stage">
     <div class="head">
-      <h1>Slip anyone<br>a bag.</h1>
+      <h1>Slip anyone<br><span class="hl">a bag.</span></h1>
       <p class="sub">Send any Solana coin in a link. No wallet address needed.</p>
     </div>
 
-    <div class="cardcol"><div id="hero-card"></div></div>
+    <div class="cardcol"><div class="showcase" id="showcase">
+      <div class="ghost g1" id="ghost1" aria-hidden="true"></div>
+      <div class="ghost g2" id="ghost2" aria-hidden="true"></div>
+      <div class="hcard"><div id="hero-card"></div></div>
+      <div class="linkbar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lb-url"><span data-domain>slip.fun</span>/7Xq9Zf…kP2</span><span class="lb-key"><i>#</i>5Kj8vT…</span><span class="lb-tag">the key</span></div>
+    </div></div>
 
     <div class="boxcol" id="box">
       <div class="fw">
@@ -51,6 +59,17 @@
       <p class="fine"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 10v5.2"/><circle cx="11" cy="6.9" r=".6" fill="currentColor"/></svg><span><b>Whoever has the link has the coins.</b><small id="feeline">Send it like cash. + 0.005 SOL for network fees.</small></span></p>
     </div>
   </main>
+
+  <ul class="proof">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7M12 8.5v7"/></svg><span><b>Any Solana coin</b><small>Token-2022 included</small></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No address to ask for</b><small>They open it, it lands</small></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span><b>The key stays in the link</b><small>Never sent to our servers</small></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg><span><b>Take it back</b><small>Until someone opens it</small></span></li>
+  </ul>
+</div>
+</div>
+
+<div class="wrap">
 
   <section class="sec" id="how">
     <p class="eyebrow">How it works</p>

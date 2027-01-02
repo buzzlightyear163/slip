@@ -24,6 +24,25 @@
     $("#field").classList.remove("err"); $("#hero-err").hidden = true;
   });
   S.bindBox($("#box"));
+
+  /* ---------- the showcase: two more slips behind the hero slip, and the whole stage follows the pointer ---------- */
+  $$("[data-domain]").forEach(el => { el.textContent = CFG.domain || "slip.fun"; });
+  const snap = window.SLIP_SNAPSHOT || [], bySym = s => snap.find(c => (c.symbol || "").replace(/^\$/, "").toUpperCase() === s);
+  [["#ghost1", "WIF", "420"], ["#ghost2", "USDC", "250"]].forEach(([sel, sym, n]) => {
+    const host = $(sel); if (!host) return; const c = bySym(sym) || {};
+    SlipCard.mount(host, { flat: true }).set({ num: n, sym, name: c.name || sym, usd: "", icon: c.icon });
+  });
+  const heroEl = $(".hero"), show = $("#showcase");
+  if (heroEl && show && matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const st3 = () => $("#hero-card .stage3d");
+    heroEl.addEventListener("pointermove", e => {
+      if (e.target.closest(".boxcol,[data-slip=panel]")) return;
+      const r = heroEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      show.style.setProperty("--px", x.toFixed(3)); show.style.setProperty("--py", y.toFixed(3));
+      const s3 = st3(); if (s3 && !e.target.closest(".card")) { s3.style.setProperty("--ry", (x * 12).toFixed(2) + "deg"); s3.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg"); s3.style.setProperty("--mx", (50 + x * 80).toFixed(1) + "%"); s3.style.setProperty("--my", (30 + y * 60).toFixed(1) + "%"); }
+    });
+    heroEl.addEventListener("pointerleave", () => { show.style.setProperty("--px", 0); show.style.setProperty("--py", 0); const s3 = st3(); if (s3) { s3.style.setProperty("--rx", "0deg"); s3.style.setProperty("--ry", "0deg"); } });
+  }
   const fw = $(".fw"), field = $("#field"), plist = $("[data-slip=list]");
   function placePanel() {
     if (!$("#box").classList.contains("is-open")) return;
